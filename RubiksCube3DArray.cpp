@@ -5,7 +5,7 @@ private:
     void rotateFaceClockwise(const int face) {
         // transposing the matrix
         for (int row=0;row<3;row++) {
-            for (int col=0;col<3;col++) {
+            for (int col=row+1;col<3;col++) {
                 std::swap(cube[face][row][col],cube[face][col][row]);
             }
         }
@@ -62,8 +62,8 @@ public:
         char temp[3];
         for (int row=0;row<3;row++) temp[row] = cube[2][row][0];
         for (int row=0;row<3;row++) cube[2][row][0] = cube[0][row][0];
-        for (int row=0;row<3;row++) cube[0][row][0] = cube[4][2-row][0];
-        for (int row=0;row<3;row++) cube[4][2-row][0] = cube[5][row][0];
+        for (int row=0;row<3;row++) cube[0][row][0] = cube[4][2-row][2];
+        for (int row=0;row<3;row++) cube[4][2-row][2] = cube[5][row][0];
         for (int row=0;row<3;row++) cube[5][row][0] = temp[row];
         this->rotateFaceClockwise(1);
         return *this;
