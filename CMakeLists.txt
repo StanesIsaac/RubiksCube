@@ -9,4 +9,9 @@ add_executable(RubiksCube main.cpp
         RubiksCube.cpp
         dfsSolver.cpp
         IDDFSsolver.cpp
-        bfsSolver.cpp)
+        bfsSolver.cpp
+        PatternDatabases/NibbleArray.h
+        PatternDatabases/NibbleArray.cpp
+        PatternDatabases/combinatorics.h
+        PatternDatabases/PermutationIndexer.h
+)
