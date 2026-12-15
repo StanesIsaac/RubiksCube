@@ -1,0 +1,5 @@
+# generated pattern databases (rebuild with CornerPatternDatabase::build)
+*.pdb
+
+# CLion build output
+cmake-build-*/

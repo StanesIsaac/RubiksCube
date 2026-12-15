@@ -4,12 +4,14 @@
 
 #include "RubiksCube.h"
 #include <bits/stdc++.h>
+#include "PatternDatabases/CornerPatternDatabase.h"
 using namespace std;
 
 template<typename T>
 class idaStarSolver {
     public:
     T rubiksCube;
+    const CornerPatternDatabase& db;
     const int FOUND = -1;
     const int INF = 1e9;
     const int MAX_DEPTH = 20;
@@ -17,11 +19,10 @@ class idaStarSolver {
         return static_cast<int>(m1) % 6 == static_cast<int>(m2) % 6;
     }
 
-    idaStarSolver(T _rubiksCube) {
-        this->rubiksCube = _rubiksCube;
+    idaStarSolver(T& _rubiksCube,const CornerPatternDatabase& dbb):rubiksCube(_rubiksCube),db(dbb) {
     }
     int h(const T& cube) {
-        return 0;
+        return db.getHeuristics(cube);
     }
     int search(int g, int bound, bool hasprevMove,RubiksCube::MOVE prevMove,vector<RubiksCube::MOVE> &moves) {
         int f = g+h(rubiksCube);

@@ -10,6 +10,7 @@ add_executable(RubiksCube main.cpp
         dfsSolver.cpp
         IDDFSsolver.cpp
         bfsSolver.cpp
+        idaStarSolver.cpp
         PatternDatabases/CornerPatternDatabase.h
         PatternDatabases/NibbleArray.h
         PatternDatabases/NibbleArray.cpp
